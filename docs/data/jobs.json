@@ -1,13 +1,7 @@
 {
   "companies_watched": 66,
-  "fetch_errors": [
-    {
-      "company": "Pindrop",
-      "reason": "board token not found (404)",
-      "token": "pindrop"
-    }
-  ],
-  "generated": "2026-11-29T02:32:12+00:00",
+  "fetch_errors": [],
+  "generated": "2026-11-29T02:42:08+00:00",
   "jobs": {
     "albedo:4277961009": {
       "closed_date": "2026-08-24",
