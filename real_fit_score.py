@@ -31,6 +31,8 @@ from real_fit_profile import (
     SENIORITY_BOOST_TITLES,
     SENIORITY_PENALIZE_TITLES,
     RED_FLAG_PHRASES,
+    GLOBAL_PENALTY_PHRASES,
+    GLOBAL_PENALTY_POINTS,
 )
 
 
@@ -160,6 +162,14 @@ def compute_real_fit(record: dict) -> dict:
     }
 
     total = sum(v["points"] for v in breakdown.values())
+    global_matches = [phrase for phrase in GLOBAL_PENALTY_PHRASES if phrase in text_low]
+    global_penalty = min(GLOBAL_PENALTY_POINTS, total) if global_matches else 0
+    total -= global_penalty
+    breakdown["global_penalty"] = {
+        "points": -global_penalty,
+        "of": 0,
+        "note": f"global requirement language: {', '.join(global_matches[:3])}" if global_matches else "no global requirement language",
+    }
     red_flags = check_red_flags(text_low, text_raw)
 
     if red_flags:
@@ -188,8 +198,7 @@ def format_real_fit_section(result: dict) -> str:
         lines.append("")
     lines.append("| Category | Points | Note |")
     lines.append("|---|---|---|")
-    for key in WEIGHTS:
-        b = result["breakdown"][key]
+    for key, b in result["breakdown"].items():
         label = key.replace("_", " ").title()
         lines.append(f"| {label} | {b['points']} / {b['of']} | {b['note']} |")
     notes = []

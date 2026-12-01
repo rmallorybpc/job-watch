@@ -32,7 +32,7 @@ DOMAIN_KEYWORDS_STRONG = [
 ]
 # Boosts on top of a domain hit, not a replacement for one.
 DOMAIN_KEYWORDS_SCALE_BOOST = [
-    "multi-market", "multi-state", "enterprise-scale", "global",
+    "multi-market", "multi-state", "enterprise-scale",
 ]
 
 # Role-type fit: strategic language boosts, transactional language reduces.
@@ -72,3 +72,10 @@ RED_FLAG_PHRASES = [
     "onsite as needed", "hybrid required",
     "competitive pay",  # only flagged when no range is also present
 ]
+
+GLOBAL_PENALTY_PHRASES = [
+    "global hr", "global human resources", "global people",
+    "international hr", "international experience", "global experience",
+    "multi-country", "multiple countries", "emea", "apac", "latam",
+]
+GLOBAL_PENALTY_POINTS = 10
