@@ -88,6 +88,9 @@ TITLE_KEYWORDS = [
 # role is ever dropped for containing one of these words.
 TITLE_EXCLUDE = [
     "recruiter",
+    "talent acquisition",
+    "recruiting",
+    "recruitment",
     "recruiting coordinator",
     "talent acquisition coordinator",
     "sourcer",
